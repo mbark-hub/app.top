@@ -932,6 +932,8 @@
             const preservedIdentity = localStorage.getItem('nexus_identity');
             if (preservedIdentity) {
                 accountData = JSON.parse(preservedIdentity);
+                document.getElementById('screenSetup').classList.add('hidden');
+                document.getElementById('screenPlatform').classList.add('hidden');
                 renderDashboardView();
             }
         });
@@ -1159,7 +1161,6 @@
         }
 
         function pushSystemNotification(title, body) {
-            
             const toast = document.createElement('div');
             toast.style.position = 'fixed';
             toast.style.bottom = '20px';
