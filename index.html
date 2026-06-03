@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP TOP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050508;
+            --panel-bg: rgba(10, 10, 15, 0.85);
+            --panel-border: rgba(255, 0, 85, 0.2);
+            --primary: #ff0055;
+            --primary-glow: rgba(255, 0, 85, 0.5);
+            --accent: #gold;
+            --gold: #ffaa00;
+            --text-main: #ffffff;
+            --text-muted: #8a8a93;
+            --online: #00ff66;
+            --offline: #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Orbitron', sans-serif;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        /* Moving Cyber/Gaming Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #11001c 0%, #050508 100%);
+            overflow: hidden;
+        }
+
+        .cyber-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 85, 0.1) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 0, 85, 0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 12s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        .glitch-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(transparent 60%, rgba(5, 5, 8, 0.9)),
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            filter: grayscale(30%) contrast(150%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { transform: scale(1); filter: hue-rotate(0deg) contrast(150%); }
+            100% { transform: scale(1.05); filter: hue-rotate(30deg) contrast(180%); }
+        }
+
+        /* Setup / Auth Screens */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: rgba(3, 3, 5, 0.95);
+            backdrop-filter: blur(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .auth-container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--panel-bg);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-25deg);
+            animation: sweep 4s infinite;
+        }
+
+        @keyframes sweep {
+            0% { left: -100%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .auth-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-glow);
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 0, 85, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            gap: 10px;
+        }
+
+        .btn-cyber {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff0055, #bc003f);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 85, 0.6);
+            background: linear-gradient(90deg, #ff1a66, #d60048);
+        }
+
+        /* Platform Selection Grid */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .platform-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .platform-card i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .platform-card span {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .platform-card.selected {
+            border-color: var(--primary);
+            background: rgba(255, 0, 85, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+        }
+
+        .platform-card.selected i {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Avatar Upload Style */
+        .avatar-uploader {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar-preview-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 12px auto;
+        }
+
+        .avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            background: #111;
+        }
+
+        .avatar-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Main Dashboard Layout */
+        .dashboard {
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            grid-template-rows: 70px 1fr;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dashboard.visible {
+            opacity: 1;
+        }
+
+        /* Header Elements */
+        header {
+            grid-column: 1 / -1;
+            background: rgba(5, 5, 8, 0.9);
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .user-top-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .user-top-profile:hover {
+            border-color: var(--primary);
+            background: rgba(255, 0, 85, 0.05);
+        }
+
+        .user-top-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .user-top-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .user-top-info span {
+            font-size: 11px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-counter-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 102, 0.05);
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--online);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--online);
+            animation: dotPulse 1.5s infinite;
+        }
+
+        @keyframes dotPulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        .counter-text {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--online);
+            letter-spacing: 1px;
+        }
+
+        /* Left Side: Game Link Area */
+        .sidebar-left {
+            background: rgba(6, 6, 10, 0.6);
+            border-left: 1px solid var(--panel-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .game-card-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .game-art-placeholder {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #1e0033 0%, #11001c 100%);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-art-placeholder i {
+            font-size: 48px;
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Camera overlay frame inside specific element area */
+        .mini-camera-view {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 75px;
+            height: 55px;
+            background: #000;
+            border: 1.5px solid var(--primary);
+            border-radius: 4px;
+            overflow: hidden;
+            display: none;
+            z-index: 5;
+        }
+
+        .mini-camera-view video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 6px;
+            border-radius: 6px;
+        }
+
+        .cam-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .cam-btn.active { color: var(--online); }
+        .cam-btn.disabled { color: var(--primary); }
+
+        /* Center Section: Global & Private Chat Framework */
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            background: rgba(4, 4, 6, 0.4);
+        }
+
+        .chat-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .chat-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .chat-tab.active {
+            color: #fff;
+            border-bottom-color: var(--primary);
+            background: rgba(255, 0, 85, 0.05);
+        }
+
+        .chat-messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg-wrapper {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+            animation: msgFade 0.3s ease-out;
+        }
+
+        @keyframes msgFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-avatar-container {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        .msg-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255,255,255,0.1);
+        }
+
+        .msg-status-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid #000;
+        }
+        .msg-status-indicator.online { background: var(--online); }
+        .msg-status-indicator.offline { background: var(--offline); }
+
+        .msg-bubble {
+            background: rgba(20, 20, 25, 0.8);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border-top-right-radius: 2px;
+            position: relative;
+        }
+
+        .msg-username {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .msg-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #e2e2e9;
+        }
+
+        .audio-player-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 5px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .audio-play-btn {
+            background: var(--primary);
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .audio-wave-mock {
+            flex: 1;
+            height: 15px;
+            background: linear-gradient(90deg, var(--primary) 30%, rgba(255,255,255,0.1) 30%);
+            mask-image: linear-gradient(90deg, #000 2px, transparent 2px);
+            mask-size: 4px 100%;
+        }
+
+        /* Chat Input Dashboard Controls */
+        .chat-input-bar {
+            padding: 15px 20px;
+            background: rgba(5, 5, 8, 0.9);
+            border-top: 1px solid var(--panel-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-input-field {
+            flex: 1;
+            background: #000;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 15px;
+            border-radius: 6px;
+            color: #fff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input-field:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-action-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .chat-action-btn:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .chat-action-btn.send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .chat-action-btn.send-btn:hover {
+            background: #ff1a66;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Right Side: Users and Search Panel */
+        .sidebar-right {
+            background: rgba(6, 6, 10, 0.6);
+            border-right: 1px solid var(--panel-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-box-panel {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 35px 10px 15px;
+            background: #000;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .users-list-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .user-list-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-list-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .user-card-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8px;
+            color: #fff;
+        }
+
+        .status-circle.online { background: var(--online); box-shadow: 0 0 8px var(--online); }
+        .status-circle.offline { background: var(--offline); }
+
+        /* Responsive Adapters */
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 240px 1fr;
+            }
+            .sidebar-right {
+                display: none; /* Auto hides on smaller views, integrates elsewhere */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                grid-template-rows: 70px 1fr 60px;
+            }
+            .sidebar-left, .sidebar-right {
+                display: none;
+            }
+            /* System adapts interface mapping layout for mobile displays natively */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-bg">
+        <div class="glitch-particles"></div>
+    </div>
+
+    <div id="screenSetup" class="screen">
+        <div class="auth-container">
+            <div class="auth-title">إنشاء الهوية</div>
+            
+            <div class="avatar-uploader">
+                <div class="avatar-preview-wrapper" onclick="triggerAvatarSelect()">
+                    <img id="setupAvatarPre" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=200" class="avatar-preview" alt="Avatar">
+                    <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" onchange="handleAvatarChange(event)">
+                </div>
+                <div class="avatar-hint"><i class="fa-solid fa-camera"></i> اضغط لتغيير الصورة</div>
+            </div>
+
+            <div class="form-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="setupUser" class="form-control" placeholder="اسم المستخدم (Username)" required>
+            </div>
+
+            <div class="form-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="setupPass" class="form-control" placeholder="كلمة المرور (Password)" required>
+            </div>
+
+            <label style="display:block; margin-bottom:8px; font-size:13px; color:var(--text-muted);">تاريخ الميلاد</label>
+            <div class="form-group date-row">
+                <input type="number" id="birthDay" class="form-control" placeholder="يوم" min="1" max="31">
+                <input type="number" id="birthMonth" class="form-control" placeholder="شهر" min="1" max="12">
+                <input type="number" id="birthYear" class="form-control" placeholder="سنة" min="1950" max="2026">
+            </div>
+
+            <button class="btn-cyber" onclick="processSetupStageOne()">التالي <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <div id="screenPlatform" class="screen hidden">
+        <div class="auth-container">
+            <div class="auth-title">تحديد منصة النظام</div>
+            
+            <div class="platform-grid">
+                <div class="platform-card" onclick="selectPlatform('iPhone', this)">
+                    <i class="fa-brands fa-apple"></i>
+                    <span>iPhone</span>
+                </div>
+                <div class="platform-card" onclick="selectPlatform('Android', this)">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>Android</span>
+                </div>
+                <div class="platform-card" onclick="selectPlatform('PC', this)">
+                    <i class="fa-solid fa-desktop"></i>
+                    <span>PC</span>
+                </div>
+            </div>
+
+            <button class="btn-cyber" onclick="finalizeAccountCreation()">دخول النظام <i class="fa-solid fa-bolt"></i></button>
+        </div>
+    </div>
+
+    <div id="mainDashboard" class="dashboard">
+        
+        <header>
+            <div class="user-top-profile" onclick="attemptProfileEdit()">
+                <img id="hdrAvatar" src="" class="user-top-avatar" alt="User">
+                <div class="user-top-info">
+                    <h4 id="hdrUsername">Guest</h4>
+                    <span id="hdrPlatform"><i class="fa-solid fa-microchip"></i> Node</span>
+                </div>
+            </div>
+
+            <div class="live-counter-box">
+                <div class="pulse-dot"></div>
+                <div class="counter-text"><span id="liveCount">1</span> ONLINE</div>
+            </div>
+        </header>
+
+        <aside class="sidebar-left">
+            <div class="game-card-panel">
+                <div class="game-art-placeholder">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <div id="miniCamContainer" class="mini-camera-view">
+                        <video id="webcamStream" autoplay playsinline muted></video>
+                    </div>
+                </div>
+                
+                <h3 style="font-size:16px; margin-bottom:12px;">بوابة تشغيل السكربتات</h3>
+                <button class="btn-cyber" style="font-size:13px; padding:10px;" onclick="executeTargetRedirection()">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> تشغيل الرابط والموقع
+                </button>
+
+                <div class="camera-controls">
+                    <span style="font-size:11px; color:var(--text-muted);">تحكم الكاميرا الأساسي:</span>
+                    <button id="camToggleAction" class="cam-btn" onclick="toggleCameraHardware()"><i class="fa-solid fa-power-off"></i></button>
+                </div>
+            </div>
+
+            <div class="game-card-panel" style="margin-top: auto; padding: 15px;">
+                <h4 style="font-size: 13px; color: var(--gold); margin-bottom: 10px;">شبكات الاتصال الخارجي</h4>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="center-content">
+            <div class="chat-tabs">
+                <div id="tabGlobal" class="chat-tab active" onclick="switchChatMode('global')">
+                    <i class="fa-solid fa-globe"></i> الدردشة العامة
+                </div>
+                <div id="tabPrivate" class="chat-tab" onclick="switchChatMode('private')">
+                    <i class="fa-solid fa-lock"></i> القنوات الخاصة
+                </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages-area">
+                </div>
+
+            <div class="chat-input-bar">
+                <button class="chat-action-btn" onclick="triggerVoiceMessageMock()"><i class="fa-solid fa-microphone"></i></button>
+                <input type="text" id="chatMessageInput" class="chat-input-field" placeholder="أرسل إشارة للشبكة...">
+                <button class="chat-action-btn send-btn" onclick="sendSystemMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="search-box-panel">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="userSearch" class="search-input" placeholder="تصفية عملاء النظام..." oninput="filterUserProfiles()">
+                </div>
+            </div>
+            <div id="usersList" class="users-list-container">
+                </div>
+        </aside>
+
+    </div>
+
+    <script>
+        // System State Data Architecture
+        let accountData = {
+            username: '',
+            password: '',
+            birthday: '',
+            platform: '',
+            avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=200',
+            lastUpdated: null
+        };
+
+        let currentChatMode = 'global';
+        let targetDestinationUrl = "https://raw.githubusercontent.com/515-s/faisal-scripts/refs/heads/main/a";
+        let isCameraActive = false;
+        let localStreamRef = null;
+
+        // Realistic Simulated Databank Feed (Strictly non-bot configuration representations)
+        let networkClients = [
+            { id: 101, username: "Viper_01", avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100", status: "online", platform: "PC" },
+            { id: 102, username: "Shadow_Walker", avatar: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?q=80&w=100", status: "online", platform: "iPhone" },
+            { id: 103, username: "Matrix_Neo", avatar: "https://images.unsplash.com/photo-1628157582853-a796fa650a6a?q=80&w=100", status: "offline", platform: "Android" }
+        ];
+
+        // System Initialization Verification Hook
+        window.addEventListener('DOMContentLoaded', () => {
+            const preservedIdentity = localStorage.getItem('nexus_identity');
+            if (preservedIdentity) {
+                accountData = JSON.parse(preservedIdentity);
+                renderDashboardView();
+            }
+        });
+
+        function triggerAvatarSelect() {
+            document.getElementById('avatarFileInput').click();
+        }
+
+        function handleAvatarChange(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('setupAvatarPre').src = event.target.result;
+                    accountData.avatar = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function processSetupStageOne() {
+            const user = document.getElementById('setupUser').value.trim();
+            const pass = document.getElementById('setupPass').value.trim();
+            const d = document.getElementById('birthDay').value;
+            const m = document.getElementById('birthMonth').value;
+            const y = document.getElementById('birthYear').value;
+
+            if (!user || !pass || !d || !m || !y) {
+                alert("برجاء إدخال كافة البيانات المطلوبة للمتابعة");
+                return;
+            }
+
+            accountData.username = user;
+            accountData.password = pass;
+            accountData.birthday = `${y}-${m}-${d}`;
+
+            document.getElementById('screenSetup').classList.add('hidden');
+            document.getElementById('screenPlatform').classList.remove('hidden');
+        }
+
+        function selectPlatform(platformName, element) {
+            document.querySelectorAll('.platform-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            accountData.platform = platformName;
+        }
+
+        function finalizeAccountCreation() {
+            if (!accountData.platform) {
+                alert("يرجى اختيار منصة التشغيل الخاصة بك.");
+                return;
+            }
+            localStorage.setItem('nexus_identity', JSON.stringify(accountData));
+            document.getElementById('screenPlatform').classList.add('hidden');
+            renderDashboardView();
+        }
+
+        function renderDashboardView() {
+            document.getElementById('hdrUsername').innerText = accountData.username;
+            document.getElementById('hdrPlatform').innerHTML = `<i class="fa-solid fa-microchip"></i> ${accountData.platform}`;
+            document.getElementById('hdrAvatar').src = accountData.avatar;
+            
+            document.getElementById('mainDashboard').classList.add('visible');
+            
+            // Sync Current User Object into Global Active Feed Container
+            syncUserIntoNetworkList();
+            renderNetworkDirectory();
+            pushSystemNotification("تم الاتصال", `مرحباً بك مجدداً.`);
+        }
+
+        function syncUserIntoNetworkList() {
+            const existingIdx = networkClients.findIndex(c => c.username === accountData.username);
+            const userPayload = {
+                id: 999,
+                username: accountData.username,
+                avatar: accountData.avatar,
+                status: "online",
+                platform: accountData.platform
+            };
+            if (existingIdx > -1) networkClients[existingIdx] = userPayload;
+            else networkClients.unshift(userPayload);
+        }
+
+        function renderNetworkDirectory(filterTerm = '') {
+            const container = document.getElementById('usersList');
+            container.innerHTML = '';
+            
+            const filtered = networkClients.filter(c => c.username.toLowerCase().includes(filterTerm.toLowerCase()));
+            document.getElementById('liveCount').innerText = networkClients.filter(c => c.status === 'online').length;
+
+            filtered.forEach(client => {
+                const card = document.createElement('div');
+                card.className = 'user-list-card';
+                card.onclick = () => initiatePrivateInterface(client.username);
+
+                card.innerHTML = `
+                    <div class="user-card-main">
+                        <img src="${client.avatar}" style="width:34px; height:34px; border-radius:50%; object-fit:cover;" alt="">
+                        <div>
+                            <div style="font-size:13px; font-weight:700;">${client.username}</div>
+                            <div style="font-size:10px; color:var(--text-muted);"><i class="fa-solid fa-microchip"></i> ${client.platform}</div>
+                        </div>
+                    </div>
+                    <div class="status-circle ${client.status}">
+                        ${client.status === 'offline' ? '<i class="fa-solid fa-xmark"></i>' : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterUserProfiles() {
+            const val = document.getElementById('userSearch').value;
+            renderNetworkDirectory(val);
+        }
+
+        // Functional Link Logic Layer
+        async function executeTargetRedirection() {
+            try {
+                // Request Camera Access Explicitly as required
+                localStreamRef = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                document.getElementById('webcamStream').srcObject = localStreamRef;
+                document.getElementById('miniCamContainer').style.display = 'block';
+                document.getElementById('camToggleAction').classList.add('active');
+                isCameraActive = true;
+                
+                // Prompt User Window Forward
+                window.open(targetDestinationUrl, '_blank');
+            } catch (err) {
+                // When User Denies / Cancels Access, Route Link Target Path Instantly
+                window.open(targetDestinationUrl, '_blank');
+            }
+        }
+
+        function toggleCameraHardware() {
+            if (isCameraActive) {
+                if (localStreamRef) {
+                    localStreamRef.getTracks().forEach(track => track.stop());
+                }
+                document.getElementById('miniCamContainer').style.display = 'none';
+                document.getElementById('camToggleAction').classList.remove('active');
+                isCameraActive = false;
+            } else {
+                executeTargetRedirection();
+            }
+        }
+
+        // Profile Customization Temporal Restrictions Mod
+        function attemptProfileEdit() {
+            const now = new Date().getTime();
+            if (accountData.lastUpdated && (now - accountData.lastUpdated < 7 * 24 * 60 * 60 * 1000)) {
+                const remainder = (7 * 24 * 60 * 60 * 1000) - (now - accountData.lastUpdated);
+                const remainingDays = Math.ceil(remainder / (1000 * 60 * 60 * 24));
+                alert(`قيود تعديل البيانات نشطة يرجى الانتظار ${remainingDays} يوم لتغيير الهوية مجدداً`);
+                return;
+            }
+
+            const newName = prompt("أدخل اسم المستخدم الجديد الخاص بك:", accountData.username);
+            if (newName && newName.trim() !== "") {
+                accountData.username = newName.trim();
+                accountData.lastUpdated = now;
+                localStorage.setItem('nexus_identity', JSON.stringify(accountData));
+                renderDashboardView();
+            }
+        }
+
+        // Messaging Engine Subsystems
+        function switchChatMode(mode) {
+            currentChatMode = mode;
+            document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+            if (mode === 'global') document.getElementById('tabGlobal').classList.add('active');
+            else document.getElementById('tabPrivate').classList.add('active');
+            
+            document.getElementById('chatMessages').innerHTML = '';
+        }
+
+        function sendSystemMessage() {
+            const input = document.getElementById('chatMessageInput');
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            appendMessageBubble(accountData.username, accountData.avatar, txt, false, "online");
+            input.value = '';
+        }
+
+        function triggerVoiceMessageMock() {
+            appendMessageBubble(accountData.username, accountData.avatar, "", true, "online");
+        }
+
+        function appendMessageBubble(user, avatar, message, isAudio = false, status = "online") {
+            const area = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'msg-wrapper';
+            
+            let contentHtml = `<p class="msg-text">${message}</p>`;
+            if (isAudio) {
+                contentHtml = `
+                    <div class="audio-player-container">
+                        <button class="audio-play-btn"><i class="fa-solid fa-play"></i></button>
+                        <div class="audio-wave-mock"></div>
+                    </div>
+                `;
+            }
+
+            wrapper.innerHTML = `
+                <div class="msg-avatar-container">
+                    <img src="${avatar}" class="msg-avatar" alt="">
+                    <div class="msg-status-indicator ${status}"></div>
+                </div>
+                <div class="msg-bubble">
+                    <div class="msg-username">${user}</div>
+                    ${contentHtml}
+                </div>
+            `;
+            area.appendChild(wrapper);
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function initiatePrivateInterface(targetUser) {
+            switchChatMode('private');
+            const targetObj = networkClients.find(c => c.username === targetUser);
+            if(targetObj) {
+                pushSystemNotification("اتصال خاص", `تم فتح قناة اتصال مع ${targetUser}`);
+                appendMessageBubble(targetObj.username, targetObj.avatar, "مرحباً، تم تأمين الغرفة الخاصة بنجاح.", false, targetObj.status);
+            }
+        }
+
+        function pushSystemNotification(title, body) {
+            
+            const toast = document.createElement('div');
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '20px';
+            toast.style.background = 'rgba(5, 5, 8, 0.95)';
+            toast.style.border = '1px solid var(--primary)';
+            toast.style.boxShadow = '0 0 15px var(--primary-glow)';
+            toast.style.padding = '15px 20px';
+            toast.style.borderRadius = '6px';
+            toast.style.zIndex = '1000';
+            toast.style.minWidth = '260px';
+            toast.innerHTML = `
+                <div style="font-weight:900; color:var(--primary); font-size:12px; margin-bottom:4px;"><i class="fa-solid fa-bell"></i> ${title}</div>
+                <div style="font-size:13px; color:#fff;">${body}</div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
